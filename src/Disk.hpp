@@ -37,8 +37,12 @@
 #include "SCSIBus.hpp"
 #include "SCSIDevice.hpp"
 
-#define DATO_BUFSZ (256 * 1024)
-#define DATI_BUFSZ (256 * 1024)
+// Largest single SCSI data phase. Tru64 UNIX coalesces sequential writes into
+// transfers above 256 KB (seen: 528 blocks from Oracle's log writer), and
+// rejecting them surfaces as EIO in the guest. 16 MB is the most one SCRIPTS
+// block move (24-bit DBC) can describe.
+#define DATO_BUFSZ (16 * 1024 * 1024)
+#define DATI_BUFSZ (16 * 1024 * 1024)
 
 /**
  * \brief Abstract base class for disks (connects to a CDiskController)
