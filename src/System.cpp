@@ -1486,13 +1486,13 @@ u64 CSystem::cchip_csr_read(u32 a, CSystemComponent *source) {
   case 0x240:
   case 0x600:
   case 0x640:
-    return state.cchip.dim[((a >> 10) & 2) | ((a >> 6) & 1)];
+    return state.cchip.dim[((a >> 9) & 2) | ((a >> 6) & 1)];
 
   case 0x280:
   case 0x2c0:
   case 0x680:
   case 0x6c0:
-    return state.cchip.drir & state.cchip.dim[((a >> 10) & 2) | ((a >> 6) & 1)];
+    return state.cchip.drir & state.cchip.dim[((a >> 9) & 2) | ((a >> 6) & 1)];
 
   case 0x300:
     return state.cchip.drir;
@@ -1584,7 +1584,7 @@ void CSystem::cchip_csr_write(u32 a, u64 data, CSystemComponent *source) {
   case 0x240:
   case 0x600:
   case 0x640:
-    state.cchip.dim[((a >> 10) & 2) | ((a >> 6) & 1)] = data;
+    state.cchip.dim[((a >> 9) & 2) | ((a >> 6) & 1)] = data;
     return;
 
   default:
